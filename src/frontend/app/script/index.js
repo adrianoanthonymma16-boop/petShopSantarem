@@ -3,6 +3,7 @@ const linkContato = document.getElementById('link-contato');
 const btnFechar = document.querySelector('.fechar-modal');
 const title = document.querySelector('.root-title');
 let cep = document.getElementById('searchCep');
+const statusCopia = document.querySelector('.status-copia');
 
 // Troque aqui a porta se mudar o PORT_SERVER no .env
 const API_URL = 'http://localhost:1234';
@@ -42,53 +43,132 @@ async function buscarCep(digitos) {
     }
 }
 
-// Abrir o modal ao clicar em "Contato"
-linkContato.addEventListener('click', (e) => {
-    e.preventDefault(); // Impede o link de tentar navegar
+/* --- Dialog de contatos --- */
+let ultimoFoco = null;
+
+function focaveisNoModal() {
+    return [...modal.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])')]
+        .filter((el) => !el.disabled && el.getClientRects().length > 0);
+}
+
+function abrirModal() {
+    ultimoFoco = document.activeElement;
     modal.classList.remove('modal-escondido');
-});
 
-// Fechar o modal ao clicar no "X"
-btnFechar.addEventListener('click', () => {
+    // Trava a rolagem do fundo e compensa a barra que desaparece (evita o "pulo" da página)
+    const larguraBarra = window.innerWidth - document.documentElement.clientWidth;
+    document.body.style.overflow = 'hidden';
+    if (larguraBarra > 0) document.body.style.paddingRight = `${larguraBarra}px`;
+
+    modal.focus(); // tabindex="-1": o leitor de tela anuncia título e descrição
+}
+
+function fecharModal() {
     modal.classList.add('modal-escondido');
-});
+    document.body.style.overflow = '';
+    document.body.style.paddingRight = '';
 
-// Fechar o modal ao clicar fora do quadradinho (no fundo escuro)
-window.addEventListener('click', (e) => {
-    if (e.target === modal) {
-        modal.classList.add('modal-escondido');
+    if (ultimoFoco) ultimoFoco.focus(); // devolve o foco a quem abriu
+    ultimoFoco = null;
+}
+
+// Esc fecha; Tab não escapa do diálogo
+document.addEventListener('keydown', (e) => {
+    if (modal.classList.contains('modal-escondido')) return;
+
+    if (e.key === 'Escape') {
+        e.preventDefault();
+        fecharModal();
+        return;
+    }
+
+    if (e.key !== 'Tab') return;
+
+    const focaveis = focaveisNoModal();
+    if (focaveis.length === 0) return;
+
+    const primeiro = focaveis[0];
+    const ultimo = focaveis[focaveis.length - 1];
+
+    if (e.shiftKey && (document.activeElement === primeiro || document.activeElement === modal)) {
+        e.preventDefault();
+        ultimo.focus();
+    } else if (!e.shiftKey && document.activeElement === ultimo) {
+        e.preventDefault();
+        primeiro.focus();
     }
 });
 
-// Função para copiar o texto
-// A função agora recebe o botão (elemento) como segundo parâmetro
-async function copiarTexto(texto, botao) {
-    try {
-        await navigator.clipboard.writeText(texto);
-        
-        // 1. Guarda o texto original ("Copiar")
-        const textoOriginal = botao.innerText;
-        
-        // 2. Transforma em check e adiciona a classe de estilo
-        botao.innerText = '✓';
-        botao.classList.add('copiado');
-        
-        // 3. Desativa o botão temporariamente para não spammar clique
-        botao.disabled = true;
+if (linkContato) {
+    linkContato.addEventListener('click', (e) => {
+        e.preventDefault();
+        abrirModal();
+    });
+}
 
-        // 4. Depois de 2 segundos, volta ao normal
+if (btnFechar) btnFechar.addEventListener('click', fecharModal);
+
+// Clique no véu (fora do painel) fecha
+modal.addEventListener('click', (e) => {
+    if (e.target === modal) fecharModal();
+});
+
+/* --- Copiar contato --- */
+async function copiarTexto(texto, botao) {
+    if (botao.dataset.copiando === '1') return; // clique repetido não empilha timeouts
+    botao.dataset.copiando = '1';
+
+    try {
+        await copiarParaAreaDeTransferencia(texto);
+
+        const rotuloOriginal = botao.textContent;
+        const nomeAcessivel = botao.getAttribute('aria-label');
+        const canal = botao.dataset.rotulo || 'contato';
+
+        botao.textContent = 'Copiado';
+        botao.setAttribute('aria-label', `Copiado: ${canal}`);
+        botao.classList.add('copiado');
+        if (statusCopia) statusCopia.textContent = `${canal} copiado para a área de transferência.`;
+
         setTimeout(() => {
-            botao.innerText = textoOriginal;
+            botao.textContent = rotuloOriginal;
+            botao.setAttribute('aria-label', nomeAcessivel);
             botao.classList.remove('copiado');
-            botao.disabled = false;
+            botao.dataset.copiando = '0';
         }, 2000);
-        
-    } catch (err) {
-        console.error('Erro ao copiar', err);
+    } catch (erro) {
+        botao.dataset.copiando = '0';
+        console.error('Não foi possível copiar:', erro);
+        if (statusCopia) statusCopia.textContent = 'Não foi possível copiar. Selecione o contato e copie manualmente.';
     }
 }
 
+// navigator.clipboard só existe em contexto seguro (https ou localhost);
+// abrir o arquivo direto do disco cai no fallback.
+async function copiarParaAreaDeTransferencia(texto) {
+    if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(texto);
+        return;
+    }
+
+    const campo = document.createElement('textarea');
+    campo.value = texto;
+    campo.setAttribute('readonly', '');
+    campo.style.position = 'fixed';
+    campo.style.top = '0';
+    campo.style.opacity = '0';
+    document.body.appendChild(campo);
+    campo.select();
+
+    const copiou = document.execCommand('copy');
+    campo.remove();
+
+    if (!copiou) throw new Error('execCommand("copy") falhou');
+}
+
 // recarrega a pagina ao clicar no título
-title.addEventListener('click', () => {
-    location.reload();
-});
+if (title) {
+    title.addEventListener('click', () => {
+        location.reload();
+    });
+}

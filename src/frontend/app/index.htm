@@ -26,76 +26,129 @@
                 <!-- <input type="submit" id="searchButton" value="Buscar"> -->
             </div>
         </section>
-
-        <nav id="floatMenu">
-            <ul>
-                <!-- <li><a href="#">Home</a></li> -->
-                <li><a href="#">Cachorro</a></li>
-                <li><a href="#">Gatos</a></li>
-                <li><a href="#" id="link-contato">Contato</a></li>
-            </ul>
-        </nav>
-
-        <!-- Fora do <ul>: <div> não pode ser filho direto de lista -->
-        <div id="modal-contato" class="modal-escondido" role="dialog" aria-modal="true" aria-labelledby="titulo-contato">
-            <div class="modal-conteudo">
-                <button type="button" class="fechar-modal" aria-label="Fechar">&times;</button>
-                <h2 id="titulo-contato">Nossos Contatos</h2>
-
-                <div class="item-contato">
-                    <span>(93) 99999-9999</span>
-                    <!-- O Pulo do Gato está no 'this' no final -->
-                    <button onclick="copiarTexto('(93) 99999-9999', this)">Copiar</button>
-                </div>
-
-                <div class="item-contato">
-                    <span>contato@petshop.com</span>
-                    <button onclick="copiarTexto('contato@petshop.com', this)">Copiar</button>
-                </div>
-
-                <div class="item-contato">
-                    <span>@petshop_whatsapp</span>
-                    <button onclick="copiarTexto('@petshop_whatsapp', this)">Copiar</button>
-                </div>
-            </div>
-        </div>
     </header>
-    <main></main>
+
+    <nav id="floatMenu">
+        <ul>
+            <!-- <li><a href="#">Home</a></li> -->
+            <li><a href="#">Cachorro</a></li>
+            <li><a href="#">Gatos</a></li>
+            <li><a href="#">Produtos</a></li>
+            <li><a href="#">Serviços</a></li>
+            <li><a href="#">Outros animais</a></li>
+            <li><a href="#" id="link-contato">Contato</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section id="rootContent">
+
+            <div id="rootContentTag">
+                <h2 id="rootContentTextTag">Sobre! 🐾</h2>
+            </div>
+
+            <p id="rootContentTextApresentation">
+                Sabemos que a hora do banho pode ser estressante para alguns pets,
+                mas na PetShop Santarém isso muda. Nosso espaço foi criado para ser acolhedor
+                e livre de estresse. Trabalhamos com produtos de primeira linha para peles
+                sensíveis e pelagens variadas, além de técnicas de tosa que respeitam o estilo
+                e o conforto de cada animal.
+            </p>
+        </section>
+
+        <section id="imageSection">
+            <img src="./img/apresentation.jpeg" alt="Beagle sentado, com a língua de fora, pronto para o banho e tosa" id="rootContentImage" width="451" height="679" decoding="async">
+        </section>
+    </main>
     <footer id="main-footer">
-        <div class="footer-content">
-
-            <!-- Coluna 1: Sobre a Loja -->
-            <div class="footer-col">
-                <h3>PetShop Santarém</h3>
-                <p>Cuidando do seu melhor amigo com carinho e dedicação.</p>
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <p class="footer-name">PetShop <span>Santarém</span></p>
+                <p class="footer-place">Santarém - PA</p>
             </div>
 
-            <!-- Coluna 2: Links Rápidos -->
-            <div class="footer-col">
-                <h3>Links Rápidos</h3>
-                <ul>
-                    <li><a href="#">Início</a></li>
-                    <li><a href="#">Serviços</a></li>
-                    <li><a href="#">Produtos</a></li>
-                    <li><a href="#">Contato</a></li>
-                </ul>
-            </div>
-
-            <!-- Coluna 3: Contato -->
-            <div class="footer-col">
-                <h3>Contato</h3>
-                <p>(93) 99999-9999</p>
-                <p>contato@petshop.com</p>
-                <p>Santarém - PA</p>
-            </div>
-
+            <nav class="footer-nav" aria-label="Links do rodapé">
+                <a href="#">Início</a>
+                <a href="#">Serviços</a>
+                <a href="#">Produtos</a>
+            </nav>
         </div>
 
-        <!-- A barra de baixo (copyright) -->
         <div class="footer-bottom">
             <p>&copy; 2026 PetShop Santarém. Todos os direitos reservados.</p>
         </div>
     </footer>
+    <!-- Dialog de contatos: fixed, por isso fica no fim do body e não no header -->
+    <div id="modal-contato" class="modal-escondido" role="dialog" aria-modal="true"
+         aria-labelledby="titulo-contato" aria-describedby="descricao-contato" tabindex="-1">
+        <div class="modal-conteudo">
+            <div class="modal-topo">
+                <div>
+                    <h2 id="titulo-contato">Nossos contatos</h2>
+                    <p id="descricao-contato">Escolha um canal e copie o que precisar.</p>
+                </div>
+
+                <button type="button" class="fechar-modal" aria-label="Fechar contatos">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                         stroke-linecap="round" aria-hidden="true" focusable="false">
+                        <path d="M6 6l12 12M18 6L6 18"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <ul class="lista-contatos">
+                <li class="item-contato">
+                    <span class="contato-icone" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                             stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                            <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"></path>
+                        </svg>
+                    </span>
+                    <span class="contato-texto">
+                        <span class="contato-rotulo">Telefone e WhatsApp</span>
+                        <a class="contato-valor" href="tel:+5593999999999">(93) 99999-9999</a>
+                    </span>
+                    <button type="button" class="btn-copiar" data-rotulo="telefone" aria-label="Copiar telefone"
+                            onclick="copiarTexto('(93) 99999-9999', this)">Copiar</button>
+                </li>
+
+                <li class="item-contato">
+                    <span class="contato-icone" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                             stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                            <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                            <path d="m2 7 10 6 10-6"></path>
+                        </svg>
+                    </span>
+                    <span class="contato-texto">
+                        <span class="contato-rotulo">E-mail</span>
+                        <a class="contato-valor" href="mailto:contato@petshop.com">contato@petshop.com</a>
+                    </span>
+                    <button type="button" class="btn-copiar" data-rotulo="e-mail" aria-label="Copiar e-mail"
+                            onclick="copiarTexto('contato@petshop.com', this)">Copiar</button>
+                </li>
+
+                <li class="item-contato">
+                    <span class="contato-icone" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                             stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                            <path d="M21 11.5a8.4 8.4 0 0 1-8.4 8.4 8.4 8.4 0 0 1-3.9-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.9A8.4 8.4 0 0 1 12.4 3 8.4 8.4 0 0 1 21 11.5z"></path>
+                        </svg>
+                    </span>
+                    <span class="contato-texto">
+                        <span class="contato-rotulo">Redes sociais</span>
+                        <span class="contato-valor">@petshop_whatsapp</span>
+                    </span>
+                    <button type="button" class="btn-copiar" data-rotulo="usuário" aria-label="Copiar usuário"
+                            onclick="copiarTexto('@petshop_whatsapp', this)">Copiar</button>
+                </li>
+            </ul>
+
+            <!-- Anúncio para leitor de tela (visualmente oculto) -->
+            <p class="status-copia" role="status" aria-live="polite"></p>
+        </div>
+    </div>
+
 <script src="./script/index.js"></script>
 </body>
 </html>

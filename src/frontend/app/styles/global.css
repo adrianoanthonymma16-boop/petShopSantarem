@@ -1,6 +1,12 @@
 *{
     font-family: 'Arial', sans-serif, 'Helvetica Neue', sans-serif, 'Segoe UI', sans-serif, 'Roboto', sans-serif, 'Oxygen', sans-serif, 'Ubuntu', sans-serif, 'Cantarell', sans-serif, 'Fira Sans', sans-serif, 'Droid Sans', sans-serif, 'Helvetica', sans-serif;
 }
+
+body {
+    margin: 0;                 /* a faixa do menu precisa encostar nas bordas */
+    background-color: #fff;    /* fundo opaco: a imagem branca se funde com a página */
+}
+
 /* --- Cabeçalho: marca (título + citação) --- */
 #RootTitle {
     display: grid;
@@ -77,6 +83,75 @@
         font-family: 'Arial Narrow', Arial, sans-serif;
     }
 }
+/* --- Apresentação: texto na metade esquerda, imagem na direita --- */
+main {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    align-items: center;
+    gap: clamp(24px, 3.5vw, 56px);
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: clamp(40px, 7vh, 76px) 24px;
+}
+
+#rootContent {
+    /* não estica até a borda da coluna: mantém a linha de leitura confortável */
+    max-width: 56ch;
+
+    #rootContentTag {
+        display: inline-flex;
+        background-color: #E8F3E8; /* verde bem claro, alinhado à marca */
+        border-radius: 9999px;
+        margin: 0 0 20px;
+        overflow: hidden;
+
+        #rootContentTextTag {
+            margin: 0;
+            padding: 7px 14px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #2F6B33;
+            line-height: 1.2;
+        }
+    }
+
+    #rootContentTextApresentation {
+        margin: 0;
+        font-size: 1.125rem;
+        line-height: 1.75;
+        color: #3f4844;
+        text-wrap: pretty; /* evita palavra solta na última linha */
+    }
+}
+
+#imageSection {
+    display: flex;
+    justify-content: center;
+
+    #rootContentImage {
+        display: block;
+        width: auto;
+        height: clamp(360px, 64vh, 620px);
+        max-width: 100%;
+    }
+}
+
+/* Empilhado: texto em cima, imagem embaixo */
+@media (max-width: 860px) {
+    main {
+        grid-template-columns: 1fr;
+        gap: 32px;
+        padding: 40px 24px;
+    }
+
+    #rootContent {
+        max-width: none;
+    }
+
+    #imageSection #rootContentImage {
+        height: clamp(280px, 46vh, 420px);
+    }
+}
 
 /* Tablet/celular: marca centralizada em largura total, busca abaixo, avatar no canto */
 @media (max-width: 768px) {
@@ -125,189 +200,423 @@
 }
 
 
-#floatMenu{
-    display: flex;
-    width: 100%;                 /* Força o container a ocupar a tela */
-    border-bottom: solid 1px #000; /* Borda no container inteiro */
-    padding-bottom: 10px;
-    
+/* Menu: separado do bloco do título apenas por cor (sem borda) */
+#floatMenu {
+    position: sticky;          /* gruda no topo ao rolar a página */
+    top: 0;
+    z-index: 100;              /* abaixo do modal (1000) */
+    width: 100%;
+    background-color: #F1F7EF; /* faixa verde-clara: separa o header branco do menu */
+    padding: 6px 0;
+
     ul {
         display: flex;
+        flex-wrap: wrap; /* 6 itens não cabem numa linha no celular */
+        align-items: center;
+        gap: 4px;
+        box-sizing: border-box;
+        max-width: 1128px; /* mesma largura total do main: 1080 + 48 de padding */
+        margin: 0 auto;
+        padding: 0 12px;   /* 12 aqui + 12 do link = texto alinhado ao conteúdo abaixo */
         list-style: none;
-        gap: 20px;
-        margin: 15px 10px;               /* Importante: remove margem padrão */
-        padding: 0;     
-        li{
-            cursor: pointer;
-            
-            a{
-                text-decoration: none;
-                color: #000; 
-                &:hover{
-                    color: #4CAF50; 
-                    text-decoration: underline; 
-                }
+
+        li a {
+            display: inline-block;
+            padding: 8px 12px;
+            border-radius: 8px;
+            color: #2E3A31;
+            font-weight: 500;
+            text-decoration: none;
+            transition: background-color 0.2s ease, color 0.2s ease;
+
+            &:hover {
+                background-color: #2F6B33;
+                color: #fff;
+            }
+
+            &:focus-visible {
+                outline: 2px solid #2F6B33;
+                outline-offset: 2px;
             }
         }
     }
 }
 
-/* O fundo escuro que cobre a tela inteira */
+/* Celular: uma linha rolável (o menu fica baixo e não come a tela quando gruda) */
+@media (max-width: 768px) {
+    #floatMenu ul {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding: 5px 12px; /* 5px = espaço para o contorno de foco não ser cortado */
+        scrollbar-width: none;           /* Firefox */
+        -ms-overflow-style: none;        /* IE/Edge antigo */
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior-x: contain; /* não dispara "voltar" do navegador ao arrastar */
+
+        &::-webkit-scrollbar {
+            display: none;               /* Chrome/Safari */
+        }
+    }
+
+    #floatMenu ul li {
+        flex: 0 0 auto; /* impede o link de encolher e perder o texto */
+    }
+}
+
+/* --- Dialog de contatos --- */
 #modal-contato {
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    background-color: rgba(0, 0, 0, 0.5); /* Fundo preto semi-transparente */
+    inset: 0;              /* em vez de top/left + 100vw/100vh (100vw ignora a barra de rolagem) */
+    z-index: 1000;         /* acima do menu sticky (100) */
     display: flex;
     align-items: center;
     justify-content: center;
-    z-index: 1000; /* Fica por cima de tudo */
-    
-    /* Classe para esconder o modal */
+    padding: 16px;
+    overflow-y: auto;
+    background-color: rgba(23, 36, 26, 0.5); /* véu esverdeado, não preto puro */
+    outline: none;         /* o foco entra no diálogo; anel visível só nos controles */
+
     &.modal-escondido {
         display: none;
     }
-}
 
-/* O quadradinho branco no meio */
-.modal-conteudo {
-    background-color: #fff;
-    padding: 20px 30px;
-    border-radius: 10px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
-    width: 300px;
-    position: relative; /* Para posicionar o X no canto */
-    
-    h2 {
-        margin-top: 0;
-        text-align: center;
-        font-size: 1.5rem;
+    /* Entrada animada: só opacity e transform (Regra 4.2) */
+    &:not(.modal-escondido) {
+        animation: veu-entra 0.18s ease-out both;
+
+        .modal-conteudo {
+            animation: painel-entra 0.2s cubic-bezier(0.2, 0, 0.2, 1) both;
+        }
     }
 }
 
-/* O botão de fechar (X) */
+@keyframes veu-entra {
+    from { opacity: 0; }
+}
+
+@keyframes painel-entra {
+    from { opacity: 0; transform: translateY(10px) scale(0.985); }
+}
+
+/* Movimento é enfeite: desliga para quem pediu menos animação */
+@media (prefers-reduced-motion: reduce) {
+    #modal-contato:not(.modal-escondido),
+    #modal-contato:not(.modal-escondido) .modal-conteudo {
+        animation: none;
+    }
+}
+
+/* O painel branco */
+.modal-conteudo {
+    box-sizing: border-box;
+    width: min(440px, 100%);
+    max-height: min(88vh, 640px);
+    overflow-y: auto;
+    padding: 22px 22px 14px;
+    background-color: #fff;
+    border: 1px solid #E3EDE3;
+    border-radius: 16px;
+    box-shadow: 0 24px 60px -24px rgba(20, 40, 24, 0.45);
+}
+
+.modal-topo {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+
+    h2 {
+        margin: 0;
+        font-size: 1.15rem;
+        color: #1F2A22;
+        letter-spacing: -0.01em;
+    }
+
+    p {
+        margin: 4px 0 0;
+        font-size: 0.85rem;
+        line-height: 1.4;
+        color: #5C6762;
+    }
+}
+
+/* Fechar (X) */
 .fechar-modal {
-    position: absolute;
-    top: 10px;
-    right: 15px;
-    font-size: 24px;
-    font-weight: bold;
-    cursor: pointer;
-    color: #333;
-    background: none;
-    border: none;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    margin: -6px -6px 0 0; /* alinha o alvo visual com a borda do painel */
     padding: 0;
-    line-height: 1;
+    border: none;
+    border-radius: 10px;
+    background: none;
+    color: #5C6762;
+    cursor: pointer;
+    transition: background-color 0.18s ease, color 0.18s ease;
+
+    svg {
+        width: 18px;
+        height: 18px;
+        display: block;
+    }
 
     &:hover {
-        color: red;
+        background-color: #F1F7EF;
+        color: #2F6B33;
     }
 
     &:focus-visible {
-        outline: 2px solid #4CAF50;
+        outline: 2px solid #2F6B33;
         outline-offset: 2px;
     }
 }
 
-/* Cada linha de contato */
-.item-contato {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 15px;
-    padding-bottom: 10px;
-    border-bottom: 1px solid #eee;
-    
-    button {
-        cursor: pointer;
-        padding: 5px 10px;
-        border: none;
-        background-color: #4CAF50;
-        color: white;
-        border-radius: 5px;
-        
-        &:hover {
-            background-color: #45a049;
+/* Lista de canais */
+.lista-contatos {
+    list-style: none;
+    margin: 14px 0 0;
+    padding: 0;
+
+    .item-contato {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 12px;
+        padding: 13px 0;
+        border-top: 1px solid #EDF3ED;
+
+        &:first-child {
+            border-top: 0;
+        }
+
+        &:last-child {
+            padding-bottom: 4px;
+        }
+    }
+
+    .contato-icone {
+        display: grid;
+        place-items: center;
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        background-color: #F1F7EF;
+        color: #2F6B33;
+
+        svg {
+            width: 18px;
+            height: 18px;
+            display: block;
+        }
+    }
+
+    .contato-texto {
+        display: flex;
+        flex-direction: column;
+        gap: 1px;
+        min-width: 0;
+    }
+
+    .contato-rotulo {
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: #5C6762;
+    }
+
+    .contato-valor {
+        font-size: 0.95rem;
+        color: #2E3A31;
+        overflow-wrap: anywhere;
+        text-decoration: none;
+
+        &:is(a):hover {
+            color: #2F6B33;
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+
+        &:is(a):focus-visible {
+            outline: 2px solid #2F6B33;
+            outline-offset: 2px;
+            border-radius: 4px;
         }
     }
 }
-.item-contato button {
-    /* ... seus estilos anteriores (verde, etc) ... */
-    transition: background-color 0.3s, transform 0.3s; /* Suaviza a mudança de cor e o giro */
-    min-width: 80px; /* Evita que o botão mude de tamanho quando o texto muda */
-    display: flex;
+
+/* Botão copiar */
+.btn-copiar {
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-    
-    /* A classe mágica que vamos adicionar via JS */
+    min-width: 84px;   /* "Copiar" e "Copiado" não mudam a largura da linha */
+    min-height: 38px;
+    padding: 0 12px;
+    border: 1px solid #CFE3CF;
+    border-radius: 999px;
+    background-color: #fff;
+    color: #2F6B33;
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+
+    &:hover {
+        background-color: #2F6B33;
+        border-color: #2F6B33;
+        color: #fff;
+    }
+
+    &:focus-visible {
+        outline: 2px solid #2F6B33;
+        outline-offset: 2px;
+    }
+
+    /* Feedback do JS */
     &.copiado {
-        background-color: #2196F3; /* Muda para azul (opcional, ou pode deixar verde) */
-        
-        /* Aqui a gente rotaciona o texto se ele for um ícone, 
-           mas como o texto vai mudar pra "✓", a transição de rotação 
-           vai ser sentida no momento da troca */
-        transform: rotate(360deg); 
+        background-color: #2F6B33;
+        border-color: #2F6B33;
+        color: #fff;
+    }
+}
+
+/* Anúncio para leitor de tela, invisível na tela */
+.status-copia {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+@media (max-width: 420px) {
+    .modal-conteudo {
+        padding: 18px 16px 12px;
+    }
+
+    .modal-topo h2 {
+        font-size: 1.05rem;
+    }
+
+    /* Alvo de toque maior no celular */
+    .fechar-modal {
+        width: 44px;
+        height: 44px;
+    }
+
+    .btn-copiar {
+        min-height: 44px;
+    }
+
+    .lista-contatos .contato-icone {
+        display: none; /* sobra espaço para o e-mail não quebrar */
+    }
+
+    /* sem o ícone, o grid cai para 2 colunas (senão o texto herda a coluna do ícone) */
+    .lista-contatos .item-contato {
+        grid-template-columns: minmax(0, 1fr) auto;
     }
 }
 
 #main-footer {
-    background-color: #222; /* Fundo escuro */
-    color: #fff;            /* Texto branco */
-    margin-top: 50px;       /* Dá um espaço do conteúdo principal */
-    font-family: sans-serif;
+    background-color: #F1F7EF; /* mesma faixa do menu: fecha a página */
+    margin-top: clamp(32px, 6vh, 64px);
 
-    .footer-content {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr); /* 3 colunas do mesmo tamanho */
-        gap: 20px;
-        max-width: 1200px; /* Não deixa esticar demais em telas grandes */
-        margin: 0 auto;    /* Centraliza o conteúdo */
-        padding: 40px 20px;
+    .footer-inner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 16px 32px;
+        box-sizing: border-box;
+        max-width: 1128px;
+        margin: 0 auto;
+        padding: 28px 24px 0;
+    }
 
-        /* Em telas pequenas (celular), vira uma coluna só */
-        @media (max-width: 768px) {
-            grid-template-columns: 1fr;
-            text-align: center;
+    .footer-brand {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+    }
+
+    .footer-name {
+        margin: 0;
+        font-size: 1rem;
+        font-weight: 600;
+        color: #2E3A31;
+
+        span {
+            color: #2F6B33; /* verde escuro: contraste AA em texto pequeno */
         }
     }
 
-    .footer-col {
-        h3 {
-            color: #4CAF50; /* A cor verde do PetShop */
-            margin-bottom: 15px;
-            font-size: 1.2rem;
-        }
+    .footer-place {
+        margin: 0;
+        font-size: 0.85rem;
+        color: #5C6762;
+    }
 
-        p, li {
+    .footer-nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 20px;
+
+        a {
+            padding: 4px 0;
             font-size: 0.9rem;
-            color: #ccc;
-            margin-bottom: 8px;
-        }
+            color: #2E3A31;
+            text-decoration: none;
+            transition: color 0.2s ease;
 
-        ul {
-            list-style: none;
-            padding: 0;
+            &:hover {
+                color: #2F6B33;
+                text-decoration: underline;
+                text-underline-offset: 3px;
+            }
 
-            a {
-                color: #ccc;
-                text-decoration: none;
-                transition: color 0.3s;
-
-                &:hover {
-                    color: #4CAF50;
-                }
+            &:focus-visible {
+                outline: 2px solid #2F6B33;
+                outline-offset: 3px;
+                border-radius: 4px;
             }
         }
     }
 
     .footer-bottom {
-        background-color: #111; /* Um tom mais escuro que o fundo */
-        text-align: center;
-        padding: 15px;
-        font-size: 0.8rem;
-        color: #888;
-        border-top: 1px solid #333;
+        box-sizing: border-box;
+        max-width: 1128px;
+        margin: 0 auto;
+        padding: 18px 24px 22px;
+
+        p {
+            margin: 0;
+            font-size: 0.8rem;
+            color: #5C6762;
+        }
+    }
+}
+
+/* Celular: marca e links empilhados, alinhados à esquerda */
+@media (max-width: 640px) {
+    #main-footer {
+        .footer-inner {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 14px;
+            padding-top: 24px;
+        }
+
+        .footer-bottom {
+            padding-top: 14px;
+        }
     }
 }
