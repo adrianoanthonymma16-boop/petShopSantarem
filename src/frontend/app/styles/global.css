@@ -2,11 +2,26 @@
     font-family: 'Arial', sans-serif, 'Helvetica Neue', sans-serif, 'Segoe UI', sans-serif, 'Roboto', sans-serif, 'Oxygen', sans-serif, 'Ubuntu', sans-serif, 'Cantarell', sans-serif, 'Fira Sans', sans-serif, 'Droid Sans', sans-serif, 'Helvetica', sans-serif;
 }
 #RootTitle {
-    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
-    display: flex;             /* Coloca o título e a bolinha na mesma linha */
-    align-items: center;       /* Alinha os dois no meio (verticalmente) */
-    margin-right: 10px;          /* Espaço entre o título e a bolinha */
-    justify-content: space-between; /* Joga a bolinha pro canto direito */
+    /* ... seus estilos anteriores ... */
+    display: flex;
+    align-items: center;
+    justify-content: space-between; /* Mantém a bolinha na direita e o resto na esquerda */
+    
+    h1 {
+        font-size: 2rem;
+        margin: 0;
+        flex: 1;              /* Faz o h1 ocupar todo o espaço do meio */
+        text-align: center;   /*  Centraliza o texto (PetShop Santarém) dentro desse espaço */
+    }
+
+    }
+    .user-avatar {
+        width: 40px;
+        height: 40px;
+        background-color: #4CAF50; /* Cor da bolinha */
+        border-radius: 50%;        /* Transforma o quadrado em círculo */
+        cursor: pointer;           /* Muda o mouse para a mãozinha ao passar por cima */
+    }
     &:hover{
         cursor: pointer;          /* Muda o mouse para a mãozinha ao passar por cima */
     }
@@ -14,7 +29,6 @@
         color: #4CAF50; /* Verde */
         font-family: 'Arial Narrow', Arial, sans-serif;
     }
-}
 #RootSubtitle {
     display: inline-flex;       /* 👈 Faz o container se comportar como texto (encolhe) */
     align-items: center;
@@ -26,13 +40,7 @@
         margin-left: 10px;
     }
 }
-.user-avatar {
-    width: 40px;
-    height: 40px;
-    background-color: #4CAF50; /* Cor da bolinha */
-    border-radius: 50%;        /* Transforma o quadrado em círculo */
-    cursor: pointer;           /* Muda o mouse para a mãozinha ao passar por cima */
-}
+
 #floatMenu{
     display: flex;
     width: 100%;                 /* Força o container a ocupar a tela */
