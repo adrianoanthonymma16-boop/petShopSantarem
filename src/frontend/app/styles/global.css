@@ -2,10 +2,9 @@
     font-family: 'Arial', sans-serif, 'Helvetica Neue', sans-serif, 'Segoe UI', sans-serif, 'Roboto', sans-serif, 'Oxygen', sans-serif, 'Ubuntu', sans-serif, 'Cantarell', sans-serif, 'Fira Sans', sans-serif, 'Droid Sans', sans-serif, 'Helvetica', sans-serif;
 }
 #RootTitle {
-    /* ... seus estilos anteriores ... */
     display: flex;
     align-items: center;
-    justify-content: space-between; /* Mantém a bolinha na direita e o resto na esquerda */
+    justify-content: space-between; /* Mantém a aba de avatar na direita e o resto na esquerda */
     
     h1 {
         font-size: 2rem;
@@ -18,7 +17,7 @@
     .user-avatar {
         width: 40px;
         height: 40px;
-        background-color: #4CAF50; /* Cor da bolinha */
+        background-color: #4CAF50; /* Cor da aba de avatar */
         border-radius: 50%;        /* Transforma o quadrado em círculo */
         cursor: pointer;           /* Muda o mouse para a mãozinha ao passar por cima */
     }
