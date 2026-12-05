@@ -4,23 +4,56 @@
 #RootTitle {
     display: flex;
     align-items: center;
-    justify-content: space-between; /* Mantém a aba de avatar na direita e o resto na esquerda */
-    
+    justify-content: space-between; /* Empurra bolinha para esquerda e input para direita */
+    width: 100%;
+    padding: 10px 20px;
+    position: relative; /* 👈 O PULO DO GATO: Necessário para o h1 se posicionar em relação a este container */
+    box-sizing: border-box; /* Evita que o padding faça o container vazar */
+
     h1 {
+        position: absolute;        /* 👈 Tira o h1 do fluxo e permite centralizar na tela toda */
+        left: 50%;
+        transform: translateX(-50%); /* 👈 Move ele de volta metade do próprio tamanho, cravando no meio */
         font-size: 2rem;
         margin: 0;
-        flex: 1;              /* Faz o h1 ocupar todo o espaço do meio */
-        text-align: center;   /*  Centraliza o texto (PetShop Santarém) dentro desse espaço */
+        white-space: nowrap;       /* Evita que o texto quebre em duas linhas se a tela for pequena */
     }
 
+    .user-avatar {
+        width: 40px;
+        height: 40px;
+        background-color: #4CAF50;
+        border-radius: 50%;
+        cursor: pointer;
+        flex-shrink: 0;
+    }
+
+    #searchCepContainer {
+        display: flex;
+        justify-content: flex-end;
+        /* Removemos o flex: 1 daqui */
+        
+        input {
+            padding: 8px 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            width: 200px; /* Largura fixa */
+            outline: none;
+            transition: border-color 0.3s;
+            
+            &:focus {
+                border-color: #4CAF50;
+            }
+        }
     }
     .user-avatar {
         width: 40px;
         height: 40px;
-        background-color: #4CAF50; /* Cor da aba de avatar */
-        border-radius: 50%;        /* Transforma o quadrado em círculo */
-        cursor: pointer;           /* Muda o mouse para a mãozinha ao passar por cima */
+        background-color: #4CAF50;
+        border-radius: 50%;
+        cursor: pointer;
     }
+
     &:hover{
         cursor: pointer;          /* Muda o mouse para a mãozinha ao passar por cima */
     }
@@ -28,6 +61,7 @@
         color: #4CAF50; /* Verde */
         font-family: 'Arial Narrow', Arial, sans-serif;
     }
+}
 #RootSubtitle {
     display: inline-flex;       /* 👈 Faz o container se comportar como texto (encolhe) */
     align-items: center;
