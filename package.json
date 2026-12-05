@@ -1,0 +1,24 @@
+{
+  "name": "petshop",
+  "version": "1.0.0",
+  "description": "Aplicação Web, voltada a genrenciamento de serviços e caixa para petshop's",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "startWatch:server": "npx tsx watch ./src/backend/server/server.ts",
+    "startDist:backend": "npx tsup src/**/*.ts --outDir dist"
+  },
+  "keywords": [
+    "petshop"
+  ],
+  "author": "adriano anthony",
+  "license": "ISC",
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "cep-promise": "^4.4.1",
+    "dotenv": "^18.0.10"
+  }
+}
