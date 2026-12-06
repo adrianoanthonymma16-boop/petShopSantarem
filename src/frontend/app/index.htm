@@ -59,7 +59,47 @@
         <section id="imageSection">
             <img src="./img/apresentation.jpeg" alt="Beagle sentado, com a língua de fora, pronto para o banho e tosa" id="rootContentImage" width="451" height="679" decoding="async">
         </section>
+
     </main>
+
+    <!-- Localização: fora do <main> para ocupar a largura toda, alinhada ao conteúdo -->
+    <section id="location" aria-labelledby="titulo-localizacao">
+        <div class="location-topo">
+            <h2 id="titulo-localizacao">Onde estamos</h2>
+
+            <a class="location-link"
+               href="https://www.google.com/maps/search/?api=1&amp;query=-2.467517673129555,-54.72548941877468"
+               target="_blank" rel="noopener noreferrer">
+                Santarém - PA
+                <span class="sr-only"> (abre em nova aba)</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                    <path d="M14 3h7v7"></path>
+                    <path d="M10 14 21 3"></path>
+                    <path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"></path>
+                </svg>
+            </a>
+        </div>
+
+        <div class="location-mapa">
+            <!-- Estado de espera: fica atrás do iframe e desaparece quando o mapa pinta -->
+            <div class="location-espera" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                     stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                    <path d="M20 10c0 5.5-8 12-8 12s-8-6.5-8-12a8 8 0 0 1 16 0z"></path>
+                    <circle cx="12" cy="10" r="2.6"></circle>
+                </svg>
+                <span>Santarém - PA</span>
+            </div>
+
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d342.66968355791084!2d-54.72548941877468!3d-2.467517673129555!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9288ff3e2ab1dae7%3A0x9e1dad122d87fae4!2sDE%20LIRA%20HAMBURGUERIA!5e0!3m2!1spt-BR!2sbr!4v1796521936874!5m2!1spt-BR!2sbr"
+                    width="600" height="450"
+                    title="Mapa com a localização da PetShop Santarém em Santarém - PA"
+                    loading="lazy" allowfullscreen
+                    referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        </div>
+    </section>
+
     <footer id="main-footer">
         <div class="footer-inner">
             <div class="footer-brand">
@@ -78,6 +118,15 @@
             <p>&copy; 2026 PetShop Santarém. Todos os direitos reservados.</p>
         </div>
     </footer>
+    <!-- Lightbox da imagem de apresentação (em construção: ainda sem JS) -->
+    <section id="imgModal">
+        <div id="imgModalContent">
+            <!-- <span id="imgModalClose">&times;</span> -->
+            <img id="imgModalImage" src="" alt="">
+            <div id="imgModalCaption"></div>
+        </div>
+    </section>
+
     <!-- Dialog de contatos: fixed, por isso fica no fim do body e não no header -->
     <div id="modal-contato" class="modal-escondido" role="dialog" aria-modal="true"
          aria-labelledby="titulo-contato" aria-describedby="descricao-contato" tabindex="-1">
