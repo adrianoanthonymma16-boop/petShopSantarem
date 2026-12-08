@@ -60,6 +60,32 @@
             <img src="./img/apresentation.jpeg" alt="Beagle sentado, com a língua de fora, pronto para o banho e tosa" id="rootContentImage" width="451" height="679" decoding="async">
         </section>
 
+        <section id="rootImgClientssatisfaction" aria-labelledby="imgSatisfactionText">
+            <div id="imgSatisfaction">
+                <h2 id="imgSatisfactionText">Nossos clientes</h2>
+                <p id="imgSatisfactionDescricao">
+                    Pets que saíram daqui com o pelo brilhando e o rabo abanando.
+                    Abra a galeria e arraste para o lado para conhecer todos.
+                </p>
+            </div>
+
+            <button type="button" class="satisfaction-abrir" id="abrirGaleria"
+                    aria-haspopup="dialog" aria-controls="modal-galeria">
+                <span class="satisfaction-avatares" aria-hidden="true">
+                    <img src="./img/apresentation.jpeg" alt="" width="451" height="679" decoding="async">
+                    <img src="./img/apresentation.jpeg" alt="" width="451" height="679" decoding="async">
+                    <img src="./img/apresentation.jpeg" alt="" width="451" height="679" decoding="async">
+                    <span class="satisfaction-mais">+5</span>
+                </span>
+                <span class="satisfaction-cta">Ver galeria</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                    <path d="M5 12h14"></path>
+                    <path d="m13 6 6 6-6 6"></path>
+                </svg>
+            </button>
+        </section>
+
     </main>
 
     <!-- Localização: fora do <main> para ocupar a largura toda, alinhada ao conteúdo -->
@@ -118,6 +144,79 @@
             <p>&copy; 2026 PetShop Santarém. Todos os direitos reservados.</p>
         </div>
     </footer>
+    <!-- Galeria "Nossos clientes": carrossel arrastável, aberto pelo botão da seção -->
+    <div id="modal-galeria" class="modal-escondido" role="dialog" aria-modal="true"
+         aria-labelledby="titulo-galeria" aria-describedby="descricao-galeria" tabindex="-1">
+        <div class="galeria-painel">
+            <div class="galeria-topo">
+                <div>
+                    <h2 id="titulo-galeria">Nossos clientes</h2>
+                    <p id="descricao-galeria">Arraste as fotos para o lado, use as setas do teclado ou os botões para ver todos os pets.</p>
+                </div>
+
+                <button type="button" class="fechar-modal" id="fecharGaleria" aria-label="Fechar galeria">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                         stroke-linecap="round" aria-hidden="true" focusable="false">
+                        <path d="M6 6l12 12M18 6L6 18"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="galeria-carrossel">
+                <button type="button" class="galeria-seta galeria-seta--anterior" id="galeriaAnterior"
+                        aria-label="Foto anterior" aria-controls="galeriaTrilha" disabled>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                        <path d="M19 12H5"></path>
+                        <path d="m11 18-6-6 6-6"></path>
+                    </svg>
+                </button>
+
+                <div class="galeria-trilha" id="galeriaTrilha" tabindex="0" role="region"
+                     aria-roledescription="carrossel" aria-label="Fotos dos nossos clientes">
+                    <div class="galeria-slide" role="group" aria-roledescription="slide" aria-label="Foto 1 de 8">
+                        <img src="./img/apresentation.jpeg" alt="Beagle atendido na PetShop Santarém" width="451" height="679" decoding="async" draggable="false">
+                    </div>
+                    <div class="galeria-slide" role="group" aria-roledescription="slide" aria-label="Foto 2 de 8">
+                        <img src="./img/apresentation.jpeg" alt="Beagle atendido na PetShop Santarém" width="451" height="679" decoding="async" draggable="false">
+                    </div>
+                    <div class="galeria-slide" role="group" aria-roledescription="slide" aria-label="Foto 3 de 8">
+                        <img src="./img/apresentation.jpeg" alt="Beagle atendido na PetShop Santarém" width="451" height="679" decoding="async" draggable="false">
+                    </div>
+                    <div class="galeria-slide" role="group" aria-roledescription="slide" aria-label="Foto 4 de 8">
+                        <img src="./img/apresentation.jpeg" alt="Beagle atendido na PetShop Santarém" width="451" height="679" decoding="async" draggable="false">
+                    </div>
+                    <div class="galeria-slide" role="group" aria-roledescription="slide" aria-label="Foto 5 de 8">
+                        <img src="./img/apresentation.jpeg" alt="Beagle atendido na PetShop Santarém" width="451" height="679" decoding="async" draggable="false">
+                    </div>
+                    <div class="galeria-slide" role="group" aria-roledescription="slide" aria-label="Foto 6 de 8">
+                        <img src="./img/apresentation.jpeg" alt="Beagle atendido na PetShop Santarém" width="451" height="679" decoding="async" draggable="false">
+                    </div>
+                    <div class="galeria-slide" role="group" aria-roledescription="slide" aria-label="Foto 7 de 8">
+                        <img src="./img/apresentation.jpeg" alt="Beagle atendido na PetShop Santarém" width="451" height="679" decoding="async" draggable="false">
+                    </div>
+                    <div class="galeria-slide" role="group" aria-roledescription="slide" aria-label="Foto 8 de 8">
+                        <img src="./img/apresentation.jpeg" alt="Beagle atendido na PetShop Santarém" width="451" height="679" decoding="async" draggable="false">
+                    </div>
+                </div>
+
+                <button type="button" class="galeria-seta galeria-seta--proxima" id="galeriaProxima"
+                        aria-label="Próxima foto" aria-controls="galeriaTrilha">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                        <path d="M5 12h14"></path>
+                        <path d="m13 6 6 6-6 6"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="galeria-rodape">
+                <div class="galeria-pontos" id="galeriaPontos" role="group" aria-label="Escolher foto"></div>
+                <p class="galeria-contador" id="galeriaContador" aria-live="polite">1 / 8</p>
+            </div>
+        </div>
+    </div>
+
     <!-- Lightbox da imagem de apresentação (em construção: ainda sem JS) -->
     <section id="imgModal">
         <div id="imgModalContent">
