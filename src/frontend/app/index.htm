@@ -11,89 +11,292 @@
     <header>
 
         <section id="RootTitle">
-            <h1 class="root-title">PetShop <span>Santarém</span></h1>            
             <div class="user-avatar"></div>
+
+            <div class="brand">
+                <h1 class="root-title">PetShop <span>Santarém</span></h1>
+
+                <blockquote id="RootSubtitle">
+                    <i>"solução para o bem-estar dos seus animais de estimação"</i>
+                </blockquote>
+            </div>
+
+            <div id="searchContainer">
+                <input type="text" id="searchCep" placeholder="Insira o CEP" inputmode="numeric" maxlength="9" aria-label="Buscar por CEP">
+                <!-- <input type="submit" id="searchButton" value="Buscar"> -->
+            </div>
         </section>
-        
-        <div id="searchContainer"> 
-            <input type="text" id="searchCep" placeholder="Insira o CEP">
-            <!-- <input type="submit" id="searchButton" value="Buscar"> -->
-        </div>
-
-        <blockquote id="RootSubtitle">
-            <i>
-                "solução para o bem-estar dos seus animais de estimação"
-            </i>
-        </blockquote>
-    
-        <nav id="floatMenu">
-            <ul>
-                <!-- <li><a href="#">Home</a></li> -->
-                <li><a href="#">Cachorro</a></li>
-                <li><a href="#">Gatos</a></li>
-                <li><a href="#" id="link-contato">Contato</a></li>
-            
-                <div id="modal-contato" class="modal-escondido">
-                <div class="modal-conteudo">
-                        <span class="fechar-modal">&times;</span> <!-- O "X" de fechar -->
-                        <h2>Nossos Contatos</h2>
-                        
-                        <div class="item-contato">
-                            <span>(93) 99999-9999</span>
-                            <!-- O Pulo do Gato está no 'this' no final -->
-                            <button onclick="copiarTexto('(93) 99999-9999', this)">Copiar</button>
-                        </div>
-                        
-                        <div class="item-contato">
-                            <span>contato@petshop.com</span>
-                            <button onclick="copiarTexto('contato@petshop.com', this)">Copiar</button>
-                        </div>
-                        
-                        <div class="item-contato">
-                            <span>@petshop_whatsapp</span>
-                            <button onclick="copiarTexto('@petshop_whatsapp', this)">Copiar</button>
-                        </div>
-                    </div>
-                </div>
-            </ul>
-        </nav>
     </header>
-    <main></main>
-    <footer id="main-footer">
-        <div class="footer-content">
 
-            <!-- Coluna 1: Sobre a Loja -->
-            <div class="footer-col">
-                <h3>PetShop Santarém</h3>
-                <p>Cuidando do seu melhor amigo com carinho e dedicação.</p>
+    <nav id="floatMenu">
+        <ul>
+            <!-- <li><a href="#">Home</a></li> -->
+            <li><a href="#">Cachorro</a></li>
+            <li><a href="#">Gatos</a></li>
+            <li><a href="#">Produtos</a></li>
+            <li><a href="#">Serviços</a></li>
+            <li><a href="#">Outros animais</a></li>
+            <li><a href="#" id="link-contato">Contato</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section id="rootContent">
+
+            <div id="rootContentTag">
+                <h2 id="rootContentTextTag">Sobre! 🐾</h2>
             </div>
 
-            <!-- Coluna 2: Links Rápidos -->
-            <div class="footer-col">
-                <h3>Links Rápidos</h3>
-                <ul>
-                    <li><a href="#">Início</a></li>
-                    <li><a href="#">Serviços</a></li>
-                    <li><a href="#">Produtos</a></li>
-                    <li><a href="#">Contato</a></li>
-                </ul>
+            <p id="rootContentTextApresentation">
+                Sabemos que a hora do banho pode ser estressante para alguns pets,
+                mas na PetShop Santarém isso muda. Nosso espaço foi criado para ser acolhedor
+                e livre de estresse. Trabalhamos com produtos de primeira linha para peles
+                sensíveis e pelagens variadas, além de técnicas de tosa que respeitam o estilo
+                e o conforto de cada animal.
+            </p>
+        </section>
+
+        <section id="imageSection">
+            <img src="./img/apresentation.jpeg" alt="Beagle sentado, com a língua de fora, pronto para o banho e tosa" id="rootContentImage" width="451" height="679" decoding="async">
+        </section>
+
+        <section id="rootImgClientssatisfaction" aria-labelledby="imgSatisfactionText">
+            <div id="imgSatisfaction">
+                <h2 id="imgSatisfactionText">Nossos clientes</h2>
+                <p id="imgSatisfactionDescricao">
+                    Pets que saíram daqui com o pelo brilhando e o rabo abanando.
+                    Abra a galeria e arraste para o lado para conhecer todos.
+                </p>
             </div>
 
-            <!-- Coluna 3: Contato -->
-            <div class="footer-col">
-                <h3>Contato</h3>
-                <p>(93) 99999-9999</p>
-                <p>contato@petshop.com</p>
-                <p>Santarém - PA</p>
-            </div>
+            <button type="button" class="satisfaction-abrir" id="abrirGaleria"
+                    aria-haspopup="dialog" aria-controls="modal-galeria">
+                <span class="satisfaction-avatares" aria-hidden="true">
+                    <img src="./img/apresentation.jpeg" alt="" width="451" height="679" decoding="async">
+                    <img src="./img/apresentation.jpeg" alt="" width="451" height="679" decoding="async">
+                    <img src="./img/apresentation.jpeg" alt="" width="451" height="679" decoding="async">
+                    <span class="satisfaction-mais">+5</span>
+                </span>
+                <span class="satisfaction-cta">Ver galeria</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                    <path d="M5 12h14"></path>
+                    <path d="m13 6 6 6-6 6"></path>
+                </svg>
+            </button>
+        </section>
 
+    </main>
+
+    <!-- Localização: fora do <main> para ocupar a largura toda, alinhada ao conteúdo -->
+    <section id="location" aria-labelledby="titulo-localizacao">
+        <div class="location-topo">
+            <h2 id="titulo-localizacao">Onde estamos</h2>
+
+            <a class="location-link"
+               href="https://www.google.com/maps/search/?api=1&amp;query=-2.467517673129555,-54.72548941877468"
+               target="_blank" rel="noopener noreferrer">
+                Santarém - PA
+                <span class="sr-only"> (abre em nova aba)</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                    <path d="M14 3h7v7"></path>
+                    <path d="M10 14 21 3"></path>
+                    <path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"></path>
+                </svg>
+            </a>
         </div>
 
-        <!-- A barra de baixo (copyright) -->
+        <div class="location-mapa">
+            <!-- Estado de espera: fica atrás do iframe e desaparece quando o mapa pinta -->
+            <div class="location-espera" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                     stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                    <path d="M20 10c0 5.5-8 12-8 12s-8-6.5-8-12a8 8 0 0 1 16 0z"></path>
+                    <circle cx="12" cy="10" r="2.6"></circle>
+                </svg>
+                <span>Santarém - PA</span>
+            </div>
+
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d342.66968355791084!2d-54.72548941877468!3d-2.467517673129555!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9288ff3e2ab1dae7%3A0x9e1dad122d87fae4!2sDE%20LIRA%20HAMBURGUERIA!5e0!3m2!1spt-BR!2sbr!4v1796521936874!5m2!1spt-BR!2sbr"
+                    width="600" height="450"
+                    title="Mapa com a localização da PetShop Santarém em Santarém - PA"
+                    loading="lazy" allowfullscreen
+                    referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        </div>
+    </section>
+
+    <footer id="main-footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <p class="footer-name">PetShop <span>Santarém</span></p>
+                <p class="footer-place">Santarém - PA</p>
+            </div>
+
+            <nav class="footer-nav" aria-label="Links do rodapé">
+                <a href="#">Início</a>
+                <a href="#">Serviços</a>
+                <a href="#">Produtos</a>
+            </nav>
+        </div>
+
         <div class="footer-bottom">
             <p>&copy; 2026 PetShop Santarém. Todos os direitos reservados.</p>
         </div>
-    </footer>    
+    </footer>
+    <!-- Galeria "Nossos clientes": carrossel arrastável, aberto pelo botão da seção -->
+    <div id="modal-galeria" class="modal-escondido" role="dialog" aria-modal="true"
+         aria-labelledby="titulo-galeria" aria-describedby="descricao-galeria" tabindex="-1">
+        <div class="galeria-painel">
+            <div class="galeria-topo">
+                <div>
+                    <h2 id="titulo-galeria">Nossos clientes</h2>
+                    <p id="descricao-galeria">Arraste as fotos para o lado, use as setas do teclado ou os botões para ver todos os pets.</p>
+                </div>
+
+                <button type="button" class="fechar-modal" id="fecharGaleria" aria-label="Fechar galeria">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                         stroke-linecap="round" aria-hidden="true" focusable="false">
+                        <path d="M6 6l12 12M18 6L6 18"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="galeria-carrossel">
+                <button type="button" class="galeria-seta galeria-seta--anterior" id="galeriaAnterior"
+                        aria-label="Foto anterior" aria-controls="galeriaTrilha" disabled>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                        <path d="M19 12H5"></path>
+                        <path d="m11 18-6-6 6-6"></path>
+                    </svg>
+                </button>
+
+                <div class="galeria-trilha" id="galeriaTrilha" tabindex="0" role="region"
+                     aria-roledescription="carrossel" aria-label="Fotos dos nossos clientes">
+                    <div class="galeria-slide" role="group" aria-roledescription="slide" aria-label="Foto 1 de 8">
+                        <img src="./img/apresentation.jpeg" alt="Beagle atendido na PetShop Santarém" width="451" height="679" decoding="async" draggable="false">
+                    </div>
+                    <div class="galeria-slide" role="group" aria-roledescription="slide" aria-label="Foto 2 de 8">
+                        <img src="./img/apresentation.jpeg" alt="Beagle atendido na PetShop Santarém" width="451" height="679" decoding="async" draggable="false">
+                    </div>
+                    <div class="galeria-slide" role="group" aria-roledescription="slide" aria-label="Foto 3 de 8">
+                        <img src="./img/apresentation.jpeg" alt="Beagle atendido na PetShop Santarém" width="451" height="679" decoding="async" draggable="false">
+                    </div>
+                    <div class="galeria-slide" role="group" aria-roledescription="slide" aria-label="Foto 4 de 8">
+                        <img src="./img/apresentation.jpeg" alt="Beagle atendido na PetShop Santarém" width="451" height="679" decoding="async" draggable="false">
+                    </div>
+                    <div class="galeria-slide" role="group" aria-roledescription="slide" aria-label="Foto 5 de 8">
+                        <img src="./img/apresentation.jpeg" alt="Beagle atendido na PetShop Santarém" width="451" height="679" decoding="async" draggable="false">
+                    </div>
+                    <div class="galeria-slide" role="group" aria-roledescription="slide" aria-label="Foto 6 de 8">
+                        <img src="./img/apresentation.jpeg" alt="Beagle atendido na PetShop Santarém" width="451" height="679" decoding="async" draggable="false">
+                    </div>
+                    <div class="galeria-slide" role="group" aria-roledescription="slide" aria-label="Foto 7 de 8">
+                        <img src="./img/apresentation.jpeg" alt="Beagle atendido na PetShop Santarém" width="451" height="679" decoding="async" draggable="false">
+                    </div>
+                    <div class="galeria-slide" role="group" aria-roledescription="slide" aria-label="Foto 8 de 8">
+                        <img src="./img/apresentation.jpeg" alt="Beagle atendido na PetShop Santarém" width="451" height="679" decoding="async" draggable="false">
+                    </div>
+                </div>
+
+                <button type="button" class="galeria-seta galeria-seta--proxima" id="galeriaProxima"
+                        aria-label="Próxima foto" aria-controls="galeriaTrilha">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                        <path d="M5 12h14"></path>
+                        <path d="m13 6 6 6-6 6"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="galeria-rodape">
+                <div class="galeria-pontos" id="galeriaPontos" role="group" aria-label="Escolher foto"></div>
+                <p class="galeria-contador" id="galeriaContador" aria-live="polite">1 / 8</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lightbox da imagem de apresentação (em construção: ainda sem JS) -->
+    <section id="imgModal">
+        <div id="imgModalContent">
+            <!-- <span id="imgModalClose">&times;</span> -->
+            <img id="imgModalImage" src="" alt="">
+            <div id="imgModalCaption"></div>
+        </div>
+    </section>
+
+    <!-- Dialog de contatos: fixed, por isso fica no fim do body e não no header -->
+    <div id="modal-contato" class="modal-escondido" role="dialog" aria-modal="true"
+         aria-labelledby="titulo-contato" aria-describedby="descricao-contato" tabindex="-1">
+        <div class="modal-conteudo">
+            <div class="modal-topo">
+                <div>
+                    <h2 id="titulo-contato">Nossos contatos</h2>
+                    <p id="descricao-contato">Escolha um canal e copie o que precisar.</p>
+                </div>
+
+                <button type="button" class="fechar-modal" aria-label="Fechar contatos">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                         stroke-linecap="round" aria-hidden="true" focusable="false">
+                        <path d="M6 6l12 12M18 6L6 18"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <ul class="lista-contatos">
+                <li class="item-contato">
+                    <span class="contato-icone" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                             stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                            <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"></path>
+                        </svg>
+                    </span>
+                    <span class="contato-texto">
+                        <span class="contato-rotulo">Telefone e WhatsApp</span>
+                        <a class="contato-valor" href="tel:+5593999999999">(93) 99999-9999</a>
+                    </span>
+                    <button type="button" class="btn-copiar" data-rotulo="telefone" aria-label="Copiar telefone"
+                            onclick="copiarTexto('(93) 99999-9999', this)">Copiar</button>
+                </li>
+
+                <li class="item-contato">
+                    <span class="contato-icone" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                             stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                            <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                            <path d="m2 7 10 6 10-6"></path>
+                        </svg>
+                    </span>
+                    <span class="contato-texto">
+                        <span class="contato-rotulo">E-mail</span>
+                        <a class="contato-valor" href="mailto:contato@petshop.com">contato@petshop.com</a>
+                    </span>
+                    <button type="button" class="btn-copiar" data-rotulo="e-mail" aria-label="Copiar e-mail"
+                            onclick="copiarTexto('contato@petshop.com', this)">Copiar</button>
+                </li>
+
+                <li class="item-contato">
+                    <span class="contato-icone" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                             stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                            <path d="M21 11.5a8.4 8.4 0 0 1-8.4 8.4 8.4 8.4 0 0 1-3.9-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.9A8.4 8.4 0 0 1 12.4 3 8.4 8.4 0 0 1 21 11.5z"></path>
+                        </svg>
+                    </span>
+                    <span class="contato-texto">
+                        <span class="contato-rotulo">Redes sociais</span>
+                        <span class="contato-valor">@petshop_whatsapp</span>
+                    </span>
+                    <button type="button" class="btn-copiar" data-rotulo="usuário" aria-label="Copiar usuário"
+                            onclick="copiarTexto('@petshop_whatsapp', this)">Copiar</button>
+                </li>
+            </ul>
+
+            <!-- Anúncio para leitor de tela (visualmente oculto) -->
+            <p class="status-copia" role="status" aria-live="polite"></p>
+        </div>
+    </div>
+
 <script src="./script/index.js"></script>
 </body>
 </html>
